@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ Feliz Aniversário, Natália ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(ellipse at 30% 20%, #0a0a1a, #0f0b1f, #1a1028);
+            font-family: 'Poppins', 'Segoe UI', 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .floating {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating span {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 14s infinite ease-in-out;
+            opacity: 0.2;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.3; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 50%, #0a0a1a, #0d0718);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .splash-content {
+            text-align: center;
+            animation: fadeInScale 1.2s ease;
+            padding: 30px;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .splash-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffd9e6, #ffa5c2, #ff6b90);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .enter-btn {
+            background: linear-gradient(135deg, #ff6b8f, #ff3b5c);
+            border: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 16px 40px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 10px 25px rgba(255, 60, 100, 0.4);
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 580px;
+            width: 100%;
+            background: rgba(12, 8, 22, 0.6);
+            backdrop-filter: blur(24px);
+            border-radius: 80px;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 170, 200, 0.3);
+            overflow: hidden;
+            padding: 2rem 1.8rem 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .container.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide {
+            display: none;
+            animation: slideEnter 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffd9e6, #ffa5c2, #ff6b90);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .sub {
+            text-align: center;
+            color: #e7aec2;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, rgba(30, 15, 35, 0.85), rgba(20, 10, 28, 0.9));
+            border-radius: 48px;
+            padding: 24px;
+            margin: 20px 0;
+            border-left: 5px solid #ff8dab;
+            color: #faeef3;
+            line-height: 1.6;
+            font-size: 0.92rem;
+            max-height: 380px;
+            overflow-y: auto;
+        }
+
+        .message-box p {
+            margin-bottom: 12px;
+        }
+
+        .magic-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .magic-btn {
+            width: 110px;
+            height: 120px;
+            background: linear-gradient(145deg, #1f1628, #130c1a);
+            border-radius: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 140, 170, 0.5);
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: linear-gradient(145deg, #2e1f36, #1d1226);
+            border-color: #ff99bb;
+        }
+
+        .magic-emoji {
+            font-size: 2.8rem;
+        }
+
+        .magic-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #ffc0d4;
+            text-transform: uppercase;
+        }
+
+        .poem-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 4000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .poem-card {
+            max-width: 360px;
+            width: 85%;
+            background: rgba(20, 10, 28, 0.98);
+            border-radius: 64px;
+            padding: 35px 28px;
+            text-align: center;
+            border: 2px solid #ffb7c5;
+            box-shadow: 0 0 70px rgba(255, 100, 140, 0.5);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .poem-emoji {
+            font-size: 5rem;
+            margin-bottom: 16px;
+        }
+
+        .poem-title {
+            font-size: 1.8rem;
+            color: #ffbfd6;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .poem-text {
+            color: #f3e2e8;
+            font-size: 1rem;
+            line-height: 1.7;
+            font-style: italic;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 28px;
+            margin: 15px 0 5px;
+        }
+
+        .nav-btn {
+            background: #e09db6;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d0f1e;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #872e4a;
+        }
+
+        .nav-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #872e4a;
+        }
+
+        .page-num {
+            background: #1f1622;
+            padding: 8px 28px;
+            border-radius: 48px;
+            color: #ffc0d0;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .extra-magic {
+            text-align: center;
+            margin-top: 15px;
+            background: rgba(255, 130, 160, 0.2);
+            width: fit-content;
+            padding: 8px 24px;
+            border-radius: 60px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.8rem;
+            color: #ffb7cb;
+            cursor: pointer;
+        }
+
+        .extra-magic:hover {
+            background: rgba(255, 130, 160, 0.5);
+            color: white;
+        }
+
+        .invite-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #ffc0d4;
+            margin: 10px 0 5px;
+            font-style: italic;
+        }
+
+        @media (max-width: 550px) {
+            .container { padding: 1.2rem; }
+            .magic-btn { width: 95px; height: 105px; }
+            .magic-emoji { font-size: 2.2rem; }
+            h1 { font-size: 1.8rem; }
+            .poem-card { padding: 25px 20px; }
+            .poem-text { font-size: 0.9rem; }
+            .splash-text { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating" id="floatingBG"></div>
+
+<div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+        <div class="splash-text">
+            💫<br>
+            Fiz esse site pra<br>
+            menina mais linda<br>
+            desse mundo
+        </div>
+        <button class="enter-btn" onclick="enterSite()">✨ Entrar ✨</button>
+    </div>
+</div>
+
+<div id="poemModal" class="poem-modal" onclick="closePoemModal()">
+    <div class="poem-card">
+        <div id="poemEmoji" class="poem-emoji">🌹</div>
+        <div id="poemTitle" class="poem-title">Rosa de Espinhos</div>
+        <div id="poemContent" class="poem-text"></div>
+    </div>
+</div>
+
+<div id="mainContainer" class="container">
+    <div class="slide active" id="slide1">
+        <h1>✨ Feliz Aniversário ✨<br><span style="font-size: 1.4rem;">Natália</span></h1>
+        <div class="sub">🎉 Hoje o mundo sorri por você 🎉</div>
+        
+        <div class="message-box">
+            <p>🎉 <strong>Feliz aniversário!</strong> 🎉</p>
+            <p>Hoje é o seu dia, e eu não poderia deixar essa data passar em branco. Quero te desejar muita felicidade, saúde, paz e que todos os seus sonhos se realizem. Você merece viver momentos incríveis e receber todo o carinho do mundo.</p>
+            <p>Com o tempo, você se tornou uma pessoa muito especial para mim. Gosto do seu jeito, da sua companhia, das nossas conversas e principalmente do sorriso lindo que você tem. Você consegue deixar meus dias melhores sem nem perceber.</p>
+            <p>Talvez eu não demonstre tudo o que sinto, mas a verdade é que você ocupa um espaço importante nos meus pensamentos. Sempre que vejo uma mensagem sua ou lembro de algum momento que passamos juntos, meu dia fica mais leve.</p>
+            <p>Neste novo ciclo, desejo que a vida te traga muitas conquistas, oportunidades e motivos para sorrir. Que você continue sendo essa pessoa incrível, divertida e especial que conquistou a admiração de tantas pessoas — inclusive a minha. 🥰</p>
+            <p>Obrigado por ser alguém tão incrível. Espero que seu aniversário seja tão bonito quanto o brilho que você carrega no olhar e tão especial quanto você é para quem tem a sorte de te conhecer.</p>
+            <p><strong>Feliz aniversário! Aproveita muito o seu dia. 🥰</strong></p>
+            <p style="text-align: right;"><em>Com carinho, de alguém que gosta muito de você.</em> 🌹</p>
+        </div>
+
+        <div class="invite-text">
+            🌟 Toque em cada emoji e descubra um poema que criei especialmente pra você 🌟
+        </div>
+
+        <div class="magic-grid">
+            <div class="magic-btn" onclick="showPoem('rose')"><div class="magic-emoji">🌹</div><div class="magic-label">Rosa</div></div>
+            <div class="magic-btn" onclick="showPoem('cake')"><div class="magic-emoji">🎂</div><div class="magic-label">Bolo</div></div>
+            <div class="magic-btn" onclick="showPoem('star')"><div class="magic-emoji">💖</div><div class="magic-label">Estrela</div></div>
+        </div>
+
+        <div class="extra-magic" onclick="showerBeauty(40)">✨ Chuva de pétalas e luz ✨</div>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h1>📖 Poemas que escrevi</h1>
+        <div class="invite-text">💫 Cada botão tem um verso pensado em você 💫</div>
+        <div class="magic-grid">
+            <div class="magic-btn" onclick="showPoem('butterfly')"><div class="magic-emoji">🦋</div><div class="magic-label">Borboleta</div></div>
+            <div class="magic-btn" onclick="showPoem('flower')"><div class="magic-emoji">🌸</div><div class="magic-label">Flor</div></div>
+            <div class="magic-btn" onclick="showPoem('clover')"><div class="magic-emoji">🍀</div><div class="magic-label">Trevo</div></div>
+        </div>
+        <div class="extra-magic" onclick="showerBeauty(30)">✨ Mais poemas no ar ✨</div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h1>🌹 Palavras que senti</h1>
+        <div class="invite-text">✨ Poemas que saíram do coração ✨</div>
+        <div class="magic-grid">
+            <div class="magic-btn" onclick="showPoem('rainbow')"><div class="magic-emoji">🌈</div><div class="magic-label">Arco-íris</div></div>
+            <div class="magic-btn" onclick="showPoem('dove')"><div class="magic-emoji">🕊️</div><div class="magic-label">Pomba</div></div>
+            <div class="magic-btn" onclick="showPoem('sunflower')"><div class="magic-emoji">🌻</div><div class="magic-label">Girassol</div></div>
+        </div>
+    </div>
+
+    <div class="slide" id="slide4">
+        <h1>✨ Brilho e inspiração</h1>
+        <div class="magic-grid">
+            <div class="magic-btn" onclick="showPoem('star2')"><div class="magic-emoji">⭐</div><div class="magic-label">Estrela</div></div>
+            <div class="magic-btn" onclick="showPoem('cupcake')"><div class="magic-emoji">🧁</div><div class="magic-label">Cupcake</div></div>
+            <div class="magic-btn" onclick="showPoem('moon')"><div class="magic-emoji">🌙</div><div class="magic-label">Lua</div></div>
+        </div>
+        <div class="extra-magic" onclick="showerBeauty(35)">🎈✨ Chove poesia ✨🎈</div>
+    </div>
+
+    <div class="slide" id="slide5">
+        <h1>🎂 Parabéns, Natália</h1>
+        <div class="magic-grid">
+            <div class="magic-btn" onclick="showPoem('balloon')"><div class="magic-emoji">🎈</div><div class="magic-label">Balão</div></div>
+            <div class="magic-btn" onclick="showPoem('sparkle')"><div class="magic-emoji">✨</div><div class="magic-label">Brilho</div></div>
+            <div class="magic-btn" onclick="showPoem('heart')"><div class="magic-emoji">💗</div><div class="magic-label">Sentimento</div></div>
+        </div>
+        <div class="extra-magic" onclick="showerBeauty(50)">🎉✨ Que a magia continue ✨🎉</div>
+    </div>
+
+    <div class="pagination">
+        <button class="nav-btn" onclick="changeSlide(-1)"> < </button>
+        <div class="page-num" id="pageCounter">1 / 5</div>
+        <button class="nav-btn" onclick="changeSlide(1)"> > </button>
+    </div>
+</div>
+
+<script>
+    let current = 1;
+    const total = 5;
+
+    function showSlide(n) {
+        for (let i = 1; i <= total; i++) {
+            const s = document.getElementById(`slide${i}`);
+            if (s) s.classList.remove('active');
+        }
+        document.getElementById(`slide${n}`).classList.add('active');
+        document.getElementById('pageCounter').innerText = `${n} / ${total}`;
+        current = n;
+    }
+
+    function changeSlide(delta) {
+        let newSlide = current + delta;
+        if (newSlide < 1) newSlide = total;
+        if (newSlide > total) newSlide = 1;
+        showSlide(newSlide);
+    }
+
+    function enterSite() {
+        const splash = document.getElementById('splashScreen');
+        const container = document.getElementById('mainContainer');
+        splash.style.opacity = '0';
+        setTimeout(() => {
+            splash.style.visibility = 'hidden';
+            container.classList.add('visible');
+            startBackground();
+            showerBeauty(20);
+        }, 800);
+    }
+
+    // POEMAS: ROSA INTENSO // FLOR E SENTIMENTO IGUAIS (VOCÊ APROVOU) // OUTROS MAIS ROMÂNTICOS
+    const poems = {
+        // ROSA DE ESPINHOS (INTENSO)
+        rose: { emoji: "🌹", title: "Rosa de Espinhos", text: "Você é como uma rosa de espinhos.\nLinda demais pra ser colhida, perigosa demais pra ser esquecida.\n\nMe aproximei sem medo, mesmo sabendo que podia me machucar.\nE me machuquei. Mas que dor gostosa.\n\nCada espinho teu me lembra que você não é qualquer uma.\nQue tem defesas, que tem história, que não se entrega fácil.\nE é exatamente isso que me faz querer ficar.\n\nEu não quero te colher num vaso.\nQuero te ver florescer aí onde você está.\nMesmo que isso signifique levar alguns espinhos no peito.\n\nRosa de espinhos, cravada em mim sem pedir licença.\nTeu perfume me segue, teus espinhos me marcam.\nE eu, bobo, agradeço por cada arranhão." },
+        
+        // BOLO - MAIS ROMÂNTICO (LEVE)
+        cake: { emoji: "🎂", title: "Bolo", text: "Bolo de aniversário é celebração.\nE celebrar você é fácil: basta lembrar que você existe.\n\nQue a vida continue te servindo fatias generosas de alegria.\nQue cada ano novo seja uma cobertura mais colorida.\n\nParabéns, Natália. Que teu dia seja doce como você.\nE que a gente continue compartilhando momentos bons.\nVocê merece todo o carinho do mundo hoje e sempre." },
+        
+        // ESTRELA - MAIS ROMÂNTICO
+        star: { emoji: "💖", title: "Estrela", text: "Tem estrelas que brilham no céu.\nE tem você, que brilha aqui na terra.\nE brilha de um jeito que ilumina até meus dias mais cinzentos.\n\nNão sei onde você vai estar amanhã.\nMas sei que, onde quer que seja, vou continuar olhando.\n\nQue seu brilho nunca apague.\nQue a escuridão nunca te vença.\nE que você continue sendo essa luz que faz a gente querer ficar por perto." },
+        
+        // BORBOLETA - MAIS ROMÂNTICA
+        butterfly: { emoji: "🦋", title: "Borboleta", text: "Borboleta voa leve, mas deixa marcas.\nVocê é assim: passa, e a gente fica querendo mais.\n\nOs momentos contigo são leves, soltos, gostosos.\nComo uma brisa quente num dia frio.\n\nObrigado pelos voos, mesmo que rápidos.\nE que venham muitos outros. Em outras flores, em outros jardins.\nMas sempre com o mesmo encanto." },
+        
+        // FLOR - IGUAL (VOCÊ APROVOU)
+        flower: { emoji: "🌸", title: "Flor", text: "Flor não escolhe onde nasce.\nMas você escolhe florescer onde quer.\n\nTe admiro por isso. Por criar raízes onde te plantam.\nPor dar cor onde parece não ter.\n\nQue você continue florindo, linda e cheia de vida.\nQue as estações passem, mas tua beleza fique.\nE que alguém especial saiba regar teu jardim todos os dias." },
+        
+        // TREVO - MAIS ROMÂNTICO
+        clover: { emoji: "🍀", title: "Trevo", text: "Trevo de quatro folhas é sorte.\nMas te conhecer foi além da sorte.\nFoi acaso bonito. Foi encontro que deu certo.\n\nEspero que a vida continue cruzando nossos caminhos.\nNem que seja por pouco tempo. Nem que seja por acaso.\nPorque cada encontro já vale a pena.\nVocê faz os dias ficarem mais leves. E isso é raro." },
+        
+        // ARCO-ÍRIS - MAIS ROMÂNTICO
+        rainbow: { emoji: "🌈", title: "Arco-íris", text: "Depois da chuva, o arco-íris.\nVocê é esse arco: a prova de que dias ruins passam.\nE de que coisa boas podem aparecer quando a gente menos espera.\n\nQue as cores nunca sumam do teu horizonte.\nQue a vida continue colorida, mesmo nos dias nublados.\nE que você encontre alguém que saiba valorizar cada tonalidade tua.\nEnquanto isso, eu vou admirando de longe. De perto. De onde der." },
+        
+        // POMBA - MAIS ROMÂNTICA
+        dove: { emoji: "🕊️", title: "Pomba", text: "Pomba é paz. E você me traz isso.\nUm silêncio bom, uma calma gostosa.\nUm refúgio em dias caóticos.\n\nNão sei explicar, mas tua presença acalma.\nComo um final de tarde. Como uma brisa leve.\nComo saber que, mesmo com tudo errado, tem algo certo.\n\nQue a paz continue contigo. Sempre.\nE que eu continue tendo o privilégio de sentir essa calma." },
+        
+        // GIRASSOL - MAIS ROMÂNTICO
+        sunflower: { emoji: "🌻", title: "Girassol", text: "Girassol vira pro sol.\nVocê vira pra vida. Sempre de frente, sempre firme.\n\nTe admiro por isso. Por seguir em frente mesmo quando tudo desaba.\nPor ter essa força que inspira quem tá perto.\n\nContinua assim. Continua sendo essa luz.\nQue um dia, quem sabe, eu aprenda a brilhar igual você.\nEnquanto isso, vou ficando na tua órbita. É um bom lugar pra estar." },
+        
+        // ESTRELA 2 - MAIS ROMÂNTICA
+        star2: { emoji: "⭐", title: "Estrela Guia", text: "Fiz um pedido pra você.\nNão vou contar qual. Só sei que era sobre felicidade.\nE sobre a gente, de algum jeito, continuar se encontrando.\n\nQue a estrela que te guia nunca se apague.\nQue o caminho seja sempre iluminado.\nE que você encontre tudo o que procura.\nSe um dia eu puder ajudar nessa busca, tô por aqui." },
+        
+        // CUPCAKE - MAIS ROMÂNTICO
+        cupcake: { emoji: "🧁", title: "Cupcake", text: "Pequeno, mas cheio de sabor.\nAssim são os bons momentos: rápidos, mas inesquecíveis.\nAssim é você: não precisa de muito pra marcar.\n\nQue a vida continue te servindo coisas boas.\nEm doses pequenas ou grandes. O que importa é serem verdadeiras.\nE que a gente continue tendo motivos pra comemorar.\nMesmo que seja só com um cupcake. Ou com um sorriso." },
+        
+        // LUA - MAIS ROMÂNTICA
+        moon: { emoji: "🌙", title: "Lua", text: "A lua não brilha sozinha. Ela reflete o sol.\nVocê reflete tudo de bom que te cerca.\nE mesmo sem sol, continua linda.\nContinua clara. Continua sendo a parte mais bonita da noite.\n\nQuando tudo escurece, eu olho pra lua e penso em você.\nPenso no teu jeito manso, na tua calma, no teu silêncio que fala tanto.\n\nQue a lua continue te guiando.\nE que você nunca se sinta sozinha no escuro." },
+        
+        // BALÃO - MAIS ROMÂNTICO
+        balloon: { emoji: "🎈", title: "Balão", text: "Balão sobe. Vai alto, vai longe.\nVocê também. Não se prende, não pesa.\n\nVoa. Vai pra onde teu coração mandar.\nEu fico aqui, torcendo. De longe, mas torcendo.\n\nMas se um dia você quiser descer,\nsaber que tem alguém te esperando no chão,\neu vou estar aqui.\nCom os pés na terra, mas o coração lá em cima contigo." },
+        
+        // BRILHO - MAIS ROMÂNTICO
+        sparkle: { emoji: "✨", title: "Brilho", text: "Brilho não se explica. Se sente.\nE você tem esse tal brilho. Aquele que faz a gente olhar duas vezes.\nAquele que faz o dia ficar melhor sem motivo.\n\nContinua brilhando. Não por alguém. Por você.\nO resto vem depois.\nMas, se puder, deixa um pouquinho desse brilho pra mim também.\nJá tô precisando." },
+        
+        // SENTIMENTO - IGUAL (VOCÊ APROVOU)
+        heart: { emoji: "💗", title: "Sentimento", text: "Não sei o que somos. Não sei onde vamos parar.\nSó sei que, por enquanto, é bom.\n\nÉ bom trocar ideia. É bom rir junto. É bom existir perto.\nÉ bom saber que você existe, mesmo quando não tô por perto.\n\nE se um dia isso acabar, tudo bem.\nFoi bom enquanto durou. E já valeu a pena.\n\nMas se não acabar... talvez seja ainda melhor." }
+    };
+
+    function showPoem(type) {
+        const p = poems[type];
+        if (!p) return;
+        document.getElementById('poemEmoji').innerHTML = p.emoji;
+        document.getElementById('poemTitle').innerHTML = p.title;
+        document.getElementById('poemContent').innerHTML = p.text;
+        document.getElementById('poemModal').style.display = 'flex';
+        showerBeauty(15);
+    }
+
+    function closePoemModal() {
+        document.getElementById('poemModal').style.display = 'none';
+    }
+
+    function showerBeauty(qty) {
+        const container = document.getElementById('floatingBG');
+        const items = ['🌹', '🌸', '🌷', '✨', '💫', '🎂', '🦋', '🍀', '⭐', '🌙', '🎈', '💗'];
+        for (let i = 0; i < qty; i++) {
+            const el = document.createElement('span');
+            el.innerHTML = items[Math.floor(Math.random() * items.length)];
+            el.style.left = Math.random() * 100 + '%';
+            el.style.fontSize = (Math.random() * 38 + 18) + 'px';
+            el.style.animationDuration = (Math.random() * 7 + 5) + 's';
+            el.style.animationDelay = Math.random() * 2 + 's';
+            el.style.opacity = Math.random() * 0.6 + 0.2;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+    }
+
+    function startBackground() {
+        setInterval(() => {
+            if (Math.random() > 0.65) {
+                const el = document.createElement('span');
+                const items = ['🌹', '🌸', '✨', '💫', '🦋', '🌙'];
+                el.innerHTML = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (Math.random() * 32 + 16) + 'px';
+                el.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                el.style.opacity = 0.2;
+                document.getElementById('floatingBG').appendChild(el);
+                setTimeout(() => el.remove(), 12000);
+            }
+        }, 4000);
+    }
+
+    window.onload = () => {
+        showSlide(1);
+        showerBeauty(18);
+    };
+</script>
+</body>
+</html>
